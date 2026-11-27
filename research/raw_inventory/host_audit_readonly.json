@@ -1,0 +1,244 @@
+{
+    "audit_timestamp":  "2026-11-27T17:51:51.6284458+03:00",
+    "is_admin":  false,
+    "host_hardware":  {
+                          "cim_status":  "cim_restricted_in_sandbox_fallback_used",
+                          "os_caption":  "Microsoft Windows NT 10.0.28000.0",
+                          "os_version":  "10.0.28000.0",
+                          "os_build":  "28000",
+                          "cpu_name":  "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+                          "logical_processors":  16,
+                          "total_ram_gb":  null
+                      },
+    "device_guard_vbs":  {
+                             "status":  "elevation_or_wmi_unavailable",
+                             "error":  "Клиенту не удалось получить доступ к ресурсу CIM."
+                         },
+    "mmagent":  {
+                    "status":  "elevation_required",
+                    "error":  "Requires Administrator privileges"
+                },
+    "registry_checks":  {
+                            "core.vbs_hvci.DeviceGuard":  {
+                                                              "status":  "present",
+                                                              "value":  1,
+                                                              "kind":  "DWord"
+                                                          },
+                            "core.vbs_hvci.HVCI_Enabled":  {
+                                                               "status":  "present",
+                                                               "value":  1,
+                                                               "kind":  "DWord"
+                                                           },
+                            "core.vbs_hvci.HVCI_Locked":  {
+                                                              "status":  "value_absent",
+                                                              "value":  null,
+                                                              "kind":  null
+                                                          },
+                            "gpu.hags.HwSchMode":  {
+                                                       "status":  "value_absent",
+                                                       "value":  null,
+                                                       "kind":  null
+                                                   },
+                            "gpu.mpo.OverlayTestMode":  {
+                                                            "status":  "value_absent",
+                                                            "value":  null,
+                                                            "kind":  null
+                                                        },
+                            "gaming.game_mode":  {
+                                                     "status":  "elevation_required",
+                                                     "value":  null,
+                                                     "kind":  null
+                                                 },
+                            "gaming.gamedvr.GameDVR_Enabled":  {
+                                                                   "status":  "elevation_required",
+                                                                   "value":  null,
+                                                                   "kind":  null
+                                                               },
+                            "gaming.gamedvr.AppCaptureEnabled":  {
+                                                                     "status":  "elevation_required",
+                                                                     "value":  null,
+                                                                     "kind":  null
+                                                                 },
+                            "gaming.windowed_opt":  {
+                                                        "status":  "value_absent",
+                                                        "value":  null,
+                                                        "kind":  null
+                                                    },
+                            "gaming.mmcss.SystemResponsiveness":  {
+                                                                      "status":  "present",
+                                                                      "value":  20,
+                                                                      "kind":  "DWord"
+                                                                  },
+                            "network.throttling_index":  {
+                                                             "status":  "present",
+                                                             "value":  10,
+                                                             "kind":  "DWord"
+                                                         },
+                            "cpu.win32_priority_separation":  {
+                                                                  "status":  "present",
+                                                                  "value":  2,
+                                                                  "kind":  "DWord"
+                                                              },
+                            "core.svchost_split_threshold":  {
+                                                                 "status":  "present",
+                                                                 "value":  3670016,
+                                                                 "kind":  "DWord"
+                                                             },
+                            "ram.disable_paging_executive":  {
+                                                                 "status":  "present",
+                                                                 "value":  0,
+                                                                 "kind":  "DWord"
+                                                             },
+                            "ram.paging_files":  {
+                                                     "status":  "present",
+                                                     "value":  [
+                                                                   "?:\\pagefile.sys"
+                                                               ],
+                                                     "kind":  "MultiString"
+                                                 },
+                            "input.global_timer_resolution":  {
+                                                                  "status":  "value_absent",
+                                                                  "value":  null,
+                                                                  "kind":  null
+                                                              },
+                            "core.long_paths":  {
+                                                    "status":  "present",
+                                                    "value":  1,
+                                                    "kind":  "DWord"
+                                                },
+                            "storage.ntfs_last_access":  {
+                                                             "status":  "present",
+                                                             "value":  -2147483646,
+                                                             "kind":  "DWord"
+                                                         },
+                            "storage.ntfs_8dot3":  {
+                                                       "status":  "present",
+                                                       "value":  2,
+                                                       "kind":  "DWord"
+                                                   },
+                            "storage.trim_disable_delete_notify":  {
+                                                                       "status":  "value_absent",
+                                                                       "value":  null,
+                                                                       "kind":  null
+                                                                   },
+                            "startup.fast_startup_hiberboot":  {
+                                                                   "status":  "present",
+                                                                   "value":  0,
+                                                                   "kind":  "DWord"
+                                                               },
+                            "privacy.allow_telemetry_policy":  {
+                                                                   "status":  "present",
+                                                                   "value":  0,
+                                                                   "kind":  "DWord"
+                                                               },
+                            "debloat.widgets_policy":  {
+                                                           "status":  "key_absent",
+                                                           "value":  null,
+                                                           "kind":  null
+                                                       },
+                            "core.uac_enable_lua":  {
+                                                        "status":  "present",
+                                                        "value":  1,
+                                                        "kind":  "DWord"
+                                                    }
+                        },
+    "service_checks":  {
+                           "SysMain":  {
+                                           "status":  "not_installed_or_restricted",
+                                           "start_type":  null,
+                                           "state":  null,
+                                           "reg_start":  2
+                                       },
+                           "DiagTrack":  {
+                                             "status":  "not_installed_or_restricted",
+                                             "start_type":  null,
+                                             "state":  null,
+                                             "reg_start":  4
+                                         },
+                           "dmwappushservice":  {
+                                                    "status":  "present",
+                                                    "state":  "Stopped",
+                                                    "start_type":  "Unknown",
+                                                    "reg_start":  3
+                                                },
+                           "WSearch":  {
+                                           "status":  "not_installed_or_restricted",
+                                           "start_type":  null,
+                                           "state":  null,
+                                           "reg_start":  2
+                                       },
+                           "MapsBroker":  {
+                                              "status":  "present",
+                                              "state":  "Stopped",
+                                              "start_type":  "Unknown",
+                                              "reg_start":  3
+                                          },
+                           "RemoteRegistry":  {
+                                                  "status":  "not_installed_or_restricted",
+                                                  "start_type":  null,
+                                                  "state":  null,
+                                                  "reg_start":  4
+                                              },
+                           "WinDefend":  {
+                                             "status":  "not_installed_or_restricted",
+                                             "start_type":  null,
+                                             "state":  null,
+                                             "reg_start":  2
+                                         },
+                           "mpssvc":  {
+                                          "status":  "not_installed_or_restricted",
+                                          "start_type":  null,
+                                          "state":  null,
+                                          "reg_start":  2
+                                      },
+                           "wuauserv":  {
+                                            "status":  "not_installed_or_restricted",
+                                            "start_type":  null,
+                                            "state":  null,
+                                            "reg_start":  3
+                                        },
+                           "WerSvc":  {
+                                          "status":  "not_installed_or_restricted",
+                                          "start_type":  null,
+                                          "state":  null,
+                                          "reg_start":  3
+                                      }
+                       },
+    "cli_checks":  {
+                       "powercfg_active_scheme":  {
+                                                      "status":  "error",
+                                                      "exit_code":  1,
+                                                      "output":  "���ࠢ���� ��ࠬ���� - �ᯮ���� ��ࠬ��� \"/?\" ��� ����祭�� �ࠢ��"
+                                                  },
+                       "netsh_tcp_global":  {
+                                                "status":  "timeout",
+                                                "exit_code":  -1,
+                                                "output":  "Timed out after 5s"
+                                            },
+                       "fsutil_disablelastaccess":  {
+                                                        "status":  "ok",
+                                                        "exit_code":  0,
+                                                        "output":  "------ �����ন����� ������� ------\r\n\r\n8dot3name          ��ࠢ����� 8dot3name\r\nbehavior          ��ࠢ����� ���������� 䠩����� ��⥬�\r\nbypassIo          ��ࠢ����� BypassIo\r\nclfs              ��ࠢ����� 䠩��� ��ୠ�� CLFS\r\ndax               ��ࠢ����� ⮬��� Dax\r\ndevdrv            �ࠢ����� ⮬��� ࠧࠡ�⪨\r\ndirty             ��ࠢ����� \"��吝�\" ��⮬ ⮬�\r\nfile              ������� ��� ������� 䠩��\r\nfsInfo            �������� � 䠩����� ��⥬�\r\nhardlink          ��ࠢ����� ���⪮� ��뫪��\r\nobjectID          ��ࠢ����� �����䨪��஬ ��ꥪ�\r\nquota             ��ࠢ����� ���⮩\r\nrepair            �ࠢ����� ��⥬�� ᠬ�����⠭�������\r\nreparsePoint      ��ࠢ����� �窠�� ����୮�� ᨭ⠪��᪮�� �������\r\nstorageReserve    ��ࠢ����� १�ࢠ�� �࠭����\r\nresource          ��ࠢ����� ��ᯥ��஬ �࠭���樮���� ����ᮢ\r\nsparse            ��ࠢ����� ࠧ०���묨 䠩����\r\ntiering           ��ࠢ����� ������஢���묨 ᢮��⢠�� �࠭����\r\ntrace             ��ࠢ����� ����஢��� 䠩����� ��⥬�\r\ntransaction       ��ࠢ����� �࠭����ﬨ\r\nusn               ��ࠢ����� USN\r\nvolume               ��ࠢ����� ⮬���\r\nwim               �஧�筮� �ࠢ����� ࠧ��饭��� wim"
+                                                    },
+                       "fsutil_disable8dot3":  {
+                                                   "status":  "ok",
+                                                   "exit_code":  0,
+                                                   "output":  "------ �����ন����� ������� ------\r\n\r\n8dot3name          ��ࠢ����� 8dot3name\r\nbehavior          ��ࠢ����� ���������� 䠩����� ��⥬�\r\nbypassIo          ��ࠢ����� BypassIo\r\nclfs              ��ࠢ����� 䠩��� ��ୠ�� CLFS\r\ndax               ��ࠢ����� ⮬��� Dax\r\ndevdrv            �ࠢ����� ⮬��� ࠧࠡ�⪨\r\ndirty             ��ࠢ����� \"��吝�\" ��⮬ ⮬�\r\nfile              ������� ��� ������� 䠩��\r\nfsInfo            �������� � 䠩����� ��⥬�\r\nhardlink          ��ࠢ����� ���⪮� ��뫪��\r\nobjectID          ��ࠢ����� �����䨪��஬ ��ꥪ�\r\nquota             ��ࠢ����� ���⮩\r\nrepair            �ࠢ����� ��⥬�� ᠬ�����⠭�������\r\nreparsePoint      ��ࠢ����� �窠�� ����୮�� ᨭ⠪��᪮�� �������\r\nstorageReserve    ��ࠢ����� १�ࢠ�� �࠭����\r\nresource          ��ࠢ����� ��ᯥ��஬ �࠭���樮���� ����ᮢ\r\nsparse            ��ࠢ����� ࠧ०���묨 䠩����\r\ntiering           ��ࠢ����� ������஢���묨 ᢮��⢠�� �࠭����\r\ntrace             ��ࠢ����� ����஢��� 䠩����� ��⥬�\r\ntransaction       ��ࠢ����� �࠭����ﬨ\r\nusn               ��ࠢ����� USN\r\nvolume               ��ࠢ����� ⮬���\r\nwim               �஧�筮� �ࠢ����� ࠧ��饭��� wim"
+                                               },
+                       "fsutil_trim":  {
+                                           "status":  "ok",
+                                           "exit_code":  0,
+                                           "output":  "------ �����ন����� ������� ------\r\n\r\n8dot3name          ��ࠢ����� 8dot3name\r\nbehavior          ��ࠢ����� ���������� 䠩����� ��⥬�\r\nbypassIo          ��ࠢ����� BypassIo\r\nclfs              ��ࠢ����� 䠩��� ��ୠ�� CLFS\r\ndax               ��ࠢ����� ⮬��� Dax\r\ndevdrv            �ࠢ����� ⮬��� ࠧࠡ�⪨\r\ndirty             ��ࠢ����� \"��吝�\" ��⮬ ⮬�\r\nfile              ������� ��� ������� 䠩��\r\nfsInfo            �������� � 䠩����� ��⥬�\r\nhardlink          ��ࠢ����� ���⪮� ��뫪��\r\nobjectID          ��ࠢ����� �����䨪��஬ ��ꥪ�\r\nquota             ��ࠢ����� ���⮩\r\nrepair            �ࠢ����� ��⥬�� ᠬ�����⠭�������\r\nreparsePoint      ��ࠢ����� �窠�� ����୮�� ᨭ⠪��᪮�� �������\r\nstorageReserve    ��ࠢ����� १�ࢠ�� �࠭����\r\nresource          ��ࠢ����� ��ᯥ��஬ �࠭���樮���� ����ᮢ\r\nsparse            ��ࠢ����� ࠧ०���묨 䠩����\r\ntiering           ��ࠢ����� ������஢���묨 ᢮��⢠�� �࠭����\r\ntrace             ��ࠢ����� ����஢��� 䠩����� ��⥬�\r\ntransaction       ��ࠢ����� �࠭����ﬨ\r\nusn               ��ࠢ����� USN\r\nvolume               ��ࠢ����� ⮬���\r\nwim               �஧�筮� �ࠢ����� ࠧ��饭��� wim"
+                                       },
+                       "fsutil_memoryusage":  {
+                                                  "status":  "ok",
+                                                  "exit_code":  0,
+                                                  "output":  "------ �����ন����� ������� ------\r\n\r\n8dot3name          ��ࠢ����� 8dot3name\r\nbehavior          ��ࠢ����� ���������� 䠩����� ��⥬�\r\nbypassIo          ��ࠢ����� BypassIo\r\nclfs              ��ࠢ����� 䠩��� ��ୠ�� CLFS\r\ndax               ��ࠢ����� ⮬��� Dax\r\ndevdrv            �ࠢ����� ⮬��� ࠧࠡ�⪨\r\ndirty             ��ࠢ����� \"��吝�\" ��⮬ ⮬�\r\nfile              ������� ��� ������� 䠩��\r\nfsInfo            �������� � 䠩����� ��⥬�\r\nhardlink          ��ࠢ����� ���⪮� ��뫪��\r\nobjectID          ��ࠢ����� �����䨪��஬ ��ꥪ�\r\nquota             ��ࠢ����� ���⮩\r\nrepair            �ࠢ����� ��⥬�� ᠬ�����⠭�������\r\nreparsePoint      ��ࠢ����� �窠�� ����୮�� ᨭ⠪��᪮�� �������\r\nstorageReserve    ��ࠢ����� १�ࢠ�� �࠭����\r\nresource          ��ࠢ����� ��ᯥ��஬ �࠭���樮���� ����ᮢ\r\nsparse            ��ࠢ����� ࠧ०���묨 䠩����\r\ntiering           ��ࠢ����� ������஢���묨 ᢮��⢠�� �࠭����\r\ntrace             ��ࠢ����� ����஢��� 䠩����� ��⥬�\r\ntransaction       ��ࠢ����� �࠭����ﬨ\r\nusn               ��ࠢ����� USN\r\nvolume               ��ࠢ����� ⮬���\r\nwim               �஧�筮� �ࠢ����� ࠧ��饭��� wim"
+                                              },
+                       "bcdedit_current":  {
+                                               "status":  "elevation_required",
+                                               "exit_code":  null,
+                                               "output":  "Skipped non-elevated bcdedit query"
+                                           }
+                   }
+}

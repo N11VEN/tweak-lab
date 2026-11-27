@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WindowsPerformanceRecorder Version="1.0" Author="TWEAK LAB" Copyright="TWEAK LAB" Company="TWEAK LAB">
+  <Profiles>
+    <SystemCollector Id="TweakLabSystemCollector" Name="NT Kernel Logger">
+      <BufferSize Value="1024" />
+      <Buffers Value="64" />
+    </SystemCollector>
+
+    <EventCollector Id="TweakLabEventCollector" Name="TweakLab User Event Collector">
+      <BufferSize Value="1024" />
+      <Buffers Value="32" />
+    </EventCollector>
+
+    <SystemProvider Id="TweakLabSystemProvider">
+      <Keywords>
+        <Keyword Value="CpuConfig" />
+        <Keyword Value="CSwitch" />
+        <Keyword Value="DPC" />
+        <Keyword Value="Interrupt" />
+        <Keyword Value="ProcessThread" />
+        <Keyword Value="Loader" />
+        <Keyword Value="ReadyThread" />
+        <Keyword Value="SampledProfile" />
+        <Keyword Value="DiskIO" />
+        <Keyword Value="FileIO" />
+        <Keyword Value="HardFaults" />
+        <Keyword Value="MemoryInfo" />
+        <Keyword Value="Power" />
+        <Keyword Value="Timer" />
+      </Keywords>
+      <Stacks>
+        <Stack Value="CSwitch" />
+        <Stack Value="ReadyThread" />
+        <Stack Value="SampledProfile" />
+        <Stack Value="DPC" />
+        <Stack Value="Interrupt" />
+        <Stack Value="HardFault" />
+      </Stacks>
+    </SystemProvider>
+
+    <EventProvider Id="Microsoft-Windows-Kernel-Power" Name="331c3b3a-2005-44c2-ac5e-77220c37d6b4" Level="4" NonPagedMemory="true" />
+    <EventProvider Id="Microsoft-Windows-Kernel-Processor-Power" Name="0f67e49f-fe51-4e9f-b490-6f2948cc6027" Level="4" NonPagedMemory="true" />
+    <EventProvider Id="Microsoft-Windows-DXGKRNL" Name="802ec45a-1e99-4b83-9920-87c98277ba9d" Level="4" NonPagedMemory="true" />
+
+    <Profile Id="TweakLab_LatencyAndSystem.Verbose.Memory" Name="TweakLab_LatencyAndSystem" Description="TWEAK LAB ETW Profile: CPU Scheduling, DPC/ISR, Timer Resolution, Disk I/O, Hard Faults" LoggingMode="Memory" DetailLevel="Verbose">
+      <Collectors>
+        <SystemCollectorId Value="TweakLabSystemCollector">
+          <SystemProviderId Value="TweakLabSystemProvider" />
+        </SystemCollectorId>
+        <EventCollectorId Value="TweakLabEventCollector">
+          <EventProviders>
+            <EventProviderId Value="Microsoft-Windows-Kernel-Power" />
+            <EventProviderId Value="Microsoft-Windows-Kernel-Processor-Power" />
+            <EventProviderId Value="Microsoft-Windows-DXGKRNL" />
+          </EventProviders>
+        </EventCollectorId>
+      </Collectors>
+    </Profile>
+
+    <Profile Id="TweakLab_LatencyAndSystem.Verbose.File" Name="TweakLab_LatencyAndSystem" Description="TWEAK LAB ETW Profile (File Mode)" LoggingMode="File" DetailLevel="Verbose" Base="TweakLab_LatencyAndSystem.Verbose.Memory" />
+  </Profiles>
+</WindowsPerformanceRecorder>

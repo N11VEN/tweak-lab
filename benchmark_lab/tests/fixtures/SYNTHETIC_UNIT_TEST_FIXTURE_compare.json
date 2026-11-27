@@ -1,0 +1,91 @@
+{
+    "tweak_id":  "gaming.windowed_optimizations",
+    "fixture_tag":  "SYNTHETIC_UNIT_TEST_FIXTURE",
+    "metrics":  [
+                    {
+                        "name":  "within_noise_fps",
+                        "direction":  "higher_is_better",
+                        "baseline_a1":  [
+                                            100,
+                                            101,
+                                            99.5,
+                                            100.5
+                                        ],
+                        "post_apply_b":  [
+                                             101.2,
+                                             100.8,
+                                             101,
+                                             100.9
+                                         ],
+                        "post_rollback_a2":  [
+                                                 100.1,
+                                                 99.8,
+                                                 100.4,
+                                                 100
+                                             ]
+                    },
+                    {
+                        "name":  "confirmed_gain_fps",
+                        "direction":  "higher_is_better",
+                        "baseline_a1":  [
+                                            100,
+                                            100.4,
+                                            99.8,
+                                            100.2
+                                        ],
+                        "post_apply_b":  [
+                                             108,
+                                             108.5,
+                                             107.9,
+                                             108.3
+                                         ],
+                        "post_rollback_a2":  [
+                                                 100.2,
+                                                 100,
+                                                 99.9,
+                                                 100.1
+                                             ]
+                    },
+                    {
+                        "name":  "confirmed_regression_frametime",
+                        "direction":  "lower_is_better",
+                        "baseline_a1":  [
+                                            10,
+                                            10.1,
+                                            9.9,
+                                            10
+                                        ],
+                        "post_apply_b":  [
+                                             11.5,
+                                             11.4,
+                                             11.6,
+                                             11.5
+                                         ],
+                        "post_rollback_a2":  [
+                                                 10,
+                                                 10,
+                                                 10.1,
+                                                 9.9
+                                             ]
+                    },
+                    {
+                        "name":  "env_drift_fps",
+                        "direction":  "higher_is_better",
+                        "baseline_a1":  [
+                                            100,
+                                            100.1,
+                                            99.9
+                                        ],
+                        "post_apply_b":  [
+                                             106,
+                                             106.2,
+                                             105.8
+                                         ],
+                        "post_rollback_a2":  [
+                                                 105.5,
+                                                 105.8,
+                                                 105.2
+                                             ]
+                    }
+                ]
+}

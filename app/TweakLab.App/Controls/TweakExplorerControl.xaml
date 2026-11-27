@@ -1,0 +1,242 @@
+<UserControl x:Class="TweakLab.App.Controls.TweakExplorerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Style="{StaticResource SectionTitle}" Text="{Binding Title}" />
+            <TextBlock Style="{StaticResource SectionSubtitle}" Text="{Binding Subtitle}" Margin="0" />
+        </StackPanel>
+
+        <!-- Предупреждение аудита -->
+        <Border Grid.Row="1"
+                Margin="0,0,0,10"
+                Padding="12,8"
+                CornerRadius="6"
+                Background="#2A2112"
+                BorderBrush="#F59E0B"
+                BorderThickness="1"
+                Visibility="{Binding HasBanner, Converter={StaticResource BoolToVis}}">
+            <TextBlock Text="{Binding BannerText}" Foreground="#FDE68A" TextWrapping="Wrap" FontSize="12.5" />
+        </Border>
+
+        <!-- Поиск и фильтры -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Margin="0,0,0,10" Padding="10">
+            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Поиск" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Width="220" Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" ToolTip="Поиск по ID, названию или описанию" />
+                </StackPanel>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Категория" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <ComboBox Width="170" ItemsSource="{Binding CategoryChoices}" SelectedItem="{Binding SelectedCategoryChoice}" DisplayMemberPath="Label" />
+                </StackPanel>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Эшелон безопасности" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <ComboBox Width="210" ItemsSource="{Binding TierChoices}" SelectedItem="{Binding SelectedTierChoice}" DisplayMemberPath="Label" />
+                </StackPanel>
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="Доказательность" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <ComboBox Width="125" ItemsSource="{Binding EvidenceChoices}" SelectedItem="{Binding SelectedEvidenceChoice}" DisplayMemberPath="Label" />
+                </StackPanel>
+                <StackPanel VerticalAlignment="Bottom" Margin="0,14,0,0">
+                    <TextBlock Text="{Binding FilteredCount, StringFormat=Показано твиков: {0}}" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" />
+                </StackPanel>
+            </WrapPanel>
+        </Border>
+
+        <!-- Список / Инспектор -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="430" MinWidth="320" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Список твиков -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="6">
+                <ListBox ItemsSource="{Binding FilteredTweaks}"
+                         SelectedItem="{Binding SelectedTweak}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Padding" Value="8" />
+                            <Setter Property="Margin" Value="0,0,0,6" />
+                            <Setter Property="Background" Value="{StaticResource BgSurfaceBrush}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
+                            <Setter Property="BorderThickness" Value="1" />
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#253247" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <DockPanel LastChildFill="True">
+                                    <Border DockPanel.Dock="Right"
+                                            CornerRadius="4"
+                                            Padding="6,2"
+                                            Margin="6,0,0,0"
+                                            Background="{Binding ProfileTier, Converter={StaticResource TierToBrush}}">
+                                        <TextBlock Text="{Binding EvidenceBadge}" Foreground="#090D12" FontSize="10.5" FontWeight="Bold" />
+                                    </Border>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                </DockPanel>
+                                <TextBlock Text="{Binding Id}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,4" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Background="#111622" CornerRadius="4" Padding="6,2" Margin="0,0,6,0">
+                                        <TextBlock Text="{Binding Category, Converter={StaticResource CatToLabel}}" FontSize="10.5" Foreground="{StaticResource AccentBrush}" />
+                                    </Border>
+                                    <Border Background="#111622" CornerRadius="4" Padding="6,2" Margin="0,0,6,0">
+                                        <TextBlock Text="{Binding UtilityClassification, Converter={StaticResource ClassToLabel}}" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    </Border>
+                                    <Border Background="#1A3A2A" CornerRadius="4" Padding="6,2" Visibility="{Binding IsAppliedInSession, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock Text="ПРИМЕНЁН" FontSize="10" FontWeight="Bold" Foreground="#4ADE80" />
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <!-- Инспектор выбранного твика -->
+            <Border Grid.Column="2" Style="{StaticResource CardBorder}" Visibility="{Binding SelectedTweak, Converter={StaticResource NullToVis}}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+                        <StackPanel DataContext="{Binding SelectedTweak}">
+                            <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Id}" FontSize="12" Foreground="{StaticResource AccentBrush}" Margin="0,2,0,10" />
+
+                            <!-- Бейджи -->
+                            <WrapPanel Margin="0,0,0,12">
+                                <Border CornerRadius="4" Padding="8,4" Margin="0,0,8,6" Background="{Binding ProfileTier, Converter={StaticResource TierToBrush}}">
+                                    <TextBlock Text="{Binding ProfileTier, Converter={StaticResource TierToLabel}}" Foreground="#090D12" FontWeight="Bold" FontSize="11.5" />
+                                </Border>
+                                <Border CornerRadius="4" Padding="8,4" Margin="0,0,8,6" Background="{Binding RiskLevel, Converter={StaticResource RiskToBrush}}">
+                                    <TextBlock Text="{Binding RiskLevel, Converter={StaticResource RiskToLabel}}" Foreground="#090D12" FontWeight="Bold" FontSize="11.5" />
+                                </Border>
+                                <Border Background="{StaticResource BgSurfaceBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,0,8,6">
+                                    <TextBlock Text="{Binding RebootBadge}" FontSize="11.5" />
+                                </Border>
+                                <Border Background="{StaticResource BgSurfaceBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,0,8,6">
+                                    <TextBlock Text="{Binding WindowsCompatibility}" FontSize="11.5" />
+                                </Border>
+                            </WrapPanel>
+
+                            <!-- Карточка текущего состояния -->
+                            <Border Background="{StaticResource BgSurfaceBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Текущее состояние" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                                        <TextBlock Text="{Binding CurrentStatusText, Converter={StaticResource StateToLabel}}" FontWeight="Bold" Foreground="{Binding CurrentStatusText, Converter={StaticResource StatusToBrush}}" FontSize="13.5" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Значение в системе (read-only проверка)" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                                        <TextBlock Text="{Binding CurrentValueText}" FontFamily="Consolas" FontSize="12.5" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Карточка Safety Engine Preflight -->
+                            <Border Background="#151D2B" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="Предпроверка Safety Engine" FontSize="11" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding PreflightSummary}" TextWrapping="Wrap" FontSize="12.5" Margin="0,3,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="Описание" FontWeight="SemiBold" Margin="0,0,0,3" />
+                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10" />
+
+                            <TextBlock Text="Техническое обоснование и ожидаемый эффект" FontWeight="SemiBold" Margin="0,0,0,3" />
+                            <TextBlock Text="{Binding TechnicalRationale}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10" />
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="{StaticResource BgSurfaceBrush}" Padding="10" CornerRadius="6">
+                                    <StackPanel>
+                                        <TextBlock Text="Исходное состояние (по умолчанию)" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding DefaultState}" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="2" Background="{StaticResource BgSurfaceBrush}" Padding="10" CornerRadius="6">
+                                    <StackPanel>
+                                        <TextBlock Text="Применяемое целевое состояние" FontSize="11" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding TargetState}" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <TextBlock Text="Риски и побочные эффекты" FontWeight="SemiBold" Margin="0,0,0,3" />
+                            <TextBlock Text="{Binding RisksDetail}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10" />
+
+                            <TextBlock Text="Способ отката и проверки результата" FontWeight="SemiBold" Margin="0,0,0,3" />
+                            <TextBlock Text="{Binding RollbackMethod}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                            <TextBlock Text="{Binding VerificationMethod}" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10" />
+
+                            <TextBlock Text="Атомарные операции" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <DataGrid ItemsSource="{Binding Operations}" MaxHeight="160" Margin="0,0,0,10">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Тип" Binding="{Binding OpType}" Width="110" />
+                                    <DataGridTextColumn Header="Путь / Объект" Binding="{Binding TargetPath}" Width="*" />
+                                    <DataGridTextColumn Header="Параметр" Binding="{Binding ValueName}" Width="130" />
+                                    <DataGridTextColumn Header="Значение" Binding="{Binding TargetValue}" Width="115" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <TextBlock Text="{Binding DependenciesSummary, StringFormat=Зависимости: {0}}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding ConflictsSummary, StringFormat=Конфликты: {0}}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding SourcesSummary, StringFormat=Источники исследования: {0}}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,8" />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Панель действий -->
+                    <Border Grid.Row="1" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="0,10,0,0" Margin="0,8,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <WrapPanel Grid.Row="0" Orientation="Horizontal">
+                                <Button Style="{StaticResource SecondaryButton}" Content="Проверить состояние" Command="{Binding ProbeSelectedCommand}" Margin="0,0,8,0" />
+                                <Button Style="{StaticResource SecondaryButton}" Content="Проверка безопасности" Command="{Binding TestPreflightCommand}" Margin="0,0,8,0" />
+                                <Button Style="{StaticResource AccentButton}" Content="Применить твик (со снимком)" Command="{Binding ApplySelectedCommand}" Margin="0,0,8,0" />
+                                <Button Style="{StaticResource SecondaryButton}" Content="Откатить по снимку" Command="{Binding RollbackSelectedCommand}" />
+                            </WrapPanel>
+                            <TextBlock Grid.Row="1" Text="{Binding ActionFeedback}" Margin="0,8,0,0" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

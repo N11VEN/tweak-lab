@@ -1,0 +1,122 @@
+<UserControl x:Class="TweakLab.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <DockPanel LastChildFill="False" Margin="0,0,0,12">
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="Панель управления TWEAK LAB" />
+                    <TextBlock Style="{StaticResource SectionSubtitle}" Text="Контроль защитных границ Windows, распределение базы по 4 эшелонам и управление режимом работы." Margin="0" />
+                </StackPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="Обновить аудит и проверки" Command="{Binding RefreshCommand}" VerticalAlignment="Center" />
+            </DockPanel>
+
+            <!-- Карточка переключения режима (Безопасный <-> Боевой) -->
+            <Border Margin="0,0,0,14"
+                    Padding="14"
+                    CornerRadius="8"
+                    Background="{Binding IsLiveMode, Converter={StaticResource ModeToBgBrush}}"
+                    BorderBrush="{Binding IsLiveMode, Converter={StaticResource ModeToBrush}}"
+                    BorderThickness="1">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                        <Button Style="{StaticResource AccentButton}"
+                                Content="{Binding ToggleModeButtonText}"
+                                Command="{Binding ToggleModeCommand}"
+                                Margin="0,0,8,0" />
+                        <Button Style="{StaticResource DangerButton}"
+                                Content="Перезапустить от имени админа"
+                                Command="{Binding RestartAsAdminCommand}"
+                                Visibility="{Binding ShowRestartAsAdmin, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="{Binding ModeTitleText}" FontSize="15.5" FontWeight="Bold" Foreground="{Binding IsLiveMode, Converter={StaticResource ModeToBrush}}" />
+                        <TextBlock Text="{Binding ModeDescriptionText}" FontSize="12.5" Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Сводка по каталогу -->
+            <UniformGrid Columns="5" Margin="0,0,0,14">
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Всего в базе" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding TotalTweaks}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Эшелон 1 (Рекоменд.)" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding Tier1Count}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource Tier1Brush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Эшелон 2 (Условные)" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding Tier2Count}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource Tier2Brush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Эшелон 3 (Эксперимент.)" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding Tier3Count}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource Tier3Brush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Эшелон 4 (Заблокиров.)" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding Tier4Count}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource Tier4Brush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Активность текущей сессии -->
+            <UniformGrid Columns="3" Margin="0,0,0,14">
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Применено в текущей сессии" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding AppliedCount}" FontSize="22" FontWeight="Bold" Margin="0,4,0,6" />
+                        <Button Style="{StaticResource SecondaryButton}" Content="Открыть историю изменений" Command="{Binding NavigateCommand}" CommandParameter="history" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Резервных снимков на диске" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding SnapshotCount}" FontSize="22" FontWeight="Bold" Margin="0,4,0,6" />
+                        <Button Style="{StaticResource SecondaryButton}" Content="Бэкап и откат снимков" Command="{Binding NavigateCommand}" CommandParameter="backup" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Требуют перезагрузки" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding PendingRebootCount}" FontSize="22" FontWeight="Bold" Margin="0,4,0,6" />
+                        <Button Style="{StaticResource AccentButton}" Content="Открыть лабораторию замеров" Command="{Binding NavigateCommand}" CommandParameter="benchmark" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Защитные механизмы ОС -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <DockPanel LastChildFill="False" Margin="0,0,0,10">
+                        <TextBlock DockPanel.Dock="Left" Text="Защищённые механизмы безопасности Windows (Read-Only аудит)" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding OverallSecurityText}" Foreground="{StaticResource Tier1Brush}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <DataGrid ItemsSource="{Binding SecurityItems}" MaxHeight="260">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Компонент защиты" Binding="{Binding Component}" Width="270" />
+                            <DataGridTemplateColumn Header="Состояние в системе" Width="180">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding StatusText}" FontWeight="SemiBold" Foreground="{Binding IsHealthy, Converter={StaticResource StatusToBrush}}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Политика Safety Engine" Binding="{Binding Detail}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

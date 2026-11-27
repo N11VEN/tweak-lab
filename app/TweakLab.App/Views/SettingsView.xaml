@@ -1,0 +1,84 @@
+<UserControl x:Class="TweakLab.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="860" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Настройки и политика безопасности" />
+            <TextBlock Style="{StaticResource SectionSubtitle}" Text="Переключение между безопасной симуляцией и боевым применением к системе, доступ к экспериментам и пути к БД." />
+
+            <!-- Блок управления режимом работы -->
+            <Border Margin="0,0,0,12"
+                    Padding="14"
+                    CornerRadius="8"
+                    Background="{Binding IsLiveMode, Converter={StaticResource ModeToBgBrush}}"
+                    BorderBrush="{Binding IsLiveMode, Converter={StaticResource ModeToBrush}}"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Режим применения твиков" FontSize="15.5" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <WrapPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Style="{StaticResource AccentButton}" Content="{Binding ToggleModeButtonText}" Command="{Binding ToggleModeCommand}" Margin="0,0,10,0" />
+                        <Button Style="{StaticResource DangerButton}" Content="Перезапустить от имени администратора" Command="{Binding RestartAsAdminCommand}" Visibility="{Binding ShowRestartAsAdmin, Converter={StaticResource BoolToVis}}" />
+                    </WrapPanel>
+                    <TextBlock Text="Инвариант безопасности: при следующем запуске программа всегда возвращается в безопасный режим симуляции. Захардкоженный контур SecurityBoundaryGuard (Защитник Windows, UAC, Брандмауэр, Центр обновлений, SmartScreen, DEP/NX, Pagefile) невозможно отключить даже в боевом режиме."
+                               FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,10" />
+
+                    <CheckBox IsChecked="{Binding AllowExperimentalTweaks}" Content="Разрешить твики Эшелона 3 (Экспериментальные — только по одному твику)" Margin="0,0,0,8" />
+                    <CheckBox IsChecked="{Binding IsIsolatedVm}" Content="Отметить среду как изолированную тестовую ВМ (Правило 2 Этапа 7)" />
+                </StackPanel>
+            </Border>
+
+            <!-- Пути и утилиты -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Пути к данным и инструментам телеметрии" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8" />
+
+                    <TextBlock Text="Рабочий каталог (Workspace Root)" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBox Text="{Binding WorkspaceRoot}" Margin="0,3,0,8" />
+
+                    <TextBlock Text="Файл базы SQLite" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBox Text="{Binding SqliteDbPath}" Margin="0,3,0,8" />
+
+                    <TextBlock Text="Каталог иммутабельных снимков" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBox Text="{Binding SnapshotsDir}" Margin="0,3,0,8" />
+
+                    <TextBlock Text="Путь к PresentMon" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBox Text="{Binding PresentMonPath}" Margin="0,3,0,8" />
+
+                    <TextBlock Text="Путь к WPR (Windows Performance Recorder)" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBox Text="{Binding WprPath}" Margin="0,3,0,8" />
+                </StackPanel>
+            </Border>
+
+            <!-- Обновления по воздуху (OTA) -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                <StackPanel>
+                    <DockPanel LastChildFill="False" Margin="0,0,0,8">
+                        <TextBlock DockPanel.Dock="Left" Text="Обновления по воздуху (OTA)" FontSize="15" FontWeight="SemiBold" />
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding CurrentVersionText}" FontSize="12" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+                    </DockPanel>
+
+                    <TextBlock Text="URL манифеста обновлений (GitHub Releases / HTTPS)" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBox Text="{Binding UpdateManifestUrl}" Margin="0,3,0,10" />
+
+                    <WrapPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Style="{StaticResource SecondaryButton}" Content="Проверить обновления" Command="{Binding CheckUpdatesCommand}" Margin="0,0,8,0" />
+                        <Button Style="{StaticResource AccentButton}" Content="Скачать и установить обновление" Command="{Binding InstallUpdateCommand}" Visibility="{Binding IsUpdateAvailable, Converter={StaticResource BoolToVis}}" />
+                    </WrapPanel>
+
+                    <TextBlock Text="{Binding AvailableUpdateNotes}" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                    <TextBlock Text="{Binding UpdateStatusText}" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+                </StackPanel>
+            </Border>
+
+            <WrapPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Button Style="{StaticResource AccentButton}" Content="Сохранить настройки" Command="{Binding SaveSettingsCommand}" Margin="0,0,8,0" />
+                <Button Style="{StaticResource SecondaryButton}" Content="Пересинхронизировать SQLite из JSON" Command="{Binding ReloadDatabaseCommand}" Margin="0,0,8,0" />
+                <Button Style="{StaticResource SecondaryButton}" Content="Аудит всех 134 твиков (Preflight)" Command="{Binding RunPreflightAuditCommand}" />
+            </WrapPanel>
+
+            <Border Style="{StaticResource CardBorder}" Padding="10">
+                <TextBlock Text="{Binding SettingsStatus}" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

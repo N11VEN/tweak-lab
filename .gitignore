@@ -1,0 +1,24 @@
+# Research archives and unpacked upstream sources (local audit only)
+research/archives/
+research/src/
+
+# Build and runtime artifacts
+*.db
+*.sqlite
+*.sqlite3
+bin/
+obj/
+.vs/
+*.user
+*.suo
+logs/
+tmp/
+safety_engine/tests/tmp_state/
+safety_engine/state/
+safety_engine/bin/*.pdb
+app/**/bin/
+app/**/obj/
+database/*.sqlite*
+app/settings.json
+dist/
+benchmark_lab/runs/*.json

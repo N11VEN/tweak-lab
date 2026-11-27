@@ -1,0 +1,25 @@
+<UserControl x:Class="TweakLab.App.Views.TweakDatabaseView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:TweakLab.App.Controls">
+    <TabControl Background="Transparent" BorderThickness="0">
+        <TabItem Header="Единый каталог твиков (134)">
+            <controls:TweakExplorerControl DataContext="{Binding Explorer}" Margin="0,8,0,0" />
+        </TabItem>
+        <TabItem Header="Изученные проекты (13)">
+            <Border Style="{StaticResource CardBorder}" Margin="0,8,0,0">
+                <DataGrid ItemsSource="{Binding Projects}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="110" />
+                        <DataGridTextColumn Header="Название проекта" Binding="{Binding Name}" Width="170" />
+                        <DataGridTextColumn Header="Лицензия" Binding="{Binding License}" Width="135" />
+                        <DataGridTextColumn Header="Стек" Binding="{Binding Stack}" Width="170" />
+                        <DataGridTextColumn Header="Твиков" Binding="{Binding ExtractedTweakCount}" Width="70" />
+                        <DataGridTextColumn Header="Поддержка отката" Binding="{Binding RollbackSupport}" Width="210" />
+                        <DataGridTextColumn Header="Заметки аудита" Binding="{Binding Notes}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </TabItem>
+    </TabControl>
+</UserControl>

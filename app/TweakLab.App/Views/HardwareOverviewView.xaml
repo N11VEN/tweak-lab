@@ -1,0 +1,84 @@
+<UserControl x:Class="TweakLab.App.Views.HardwareOverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <DockPanel LastChildFill="False" Margin="0,0,0,12">
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="Оборудование и системные флаги" />
+                    <TextBlock Style="{StaticResource SectionSubtitle}" Text="Read-only инвентаризация CPU, оперативной памяти, видеоадаптера, дисков, сети и ключевых флагов ядра Windows 11." Margin="0" />
+                </StackPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="Повторить сканирование" Command="{Binding RefreshCommand}" VerticalAlignment="Center" />
+            </DockPanel>
+
+            <UniformGrid Columns="3" Margin="0,0,0,12">
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Процессор и ОС" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding Hardware.CpuName}" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap" Margin="0,4,0,4" />
+                        <TextBlock Text="{Binding Hardware.LogicalProcessors, StringFormat=Логических потоков: {0}}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding Hardware.OsDisplayVersion, StringFormat=Версия Windows 11: {0}}" FontSize="12" Foreground="{StaticResource AccentBrush}" />
+                        <TextBlock Text="{Binding Hardware.OsBuild, StringFormat=Номер сборки: {0}}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding Hardware.HasBattery, StringFormat=Ноутбук / Батарея: {0}}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Оперативная память (RAM)" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding Hardware.TotalRamGb, StringFormat=Всего: {0} ГБ}" FontWeight="SemiBold" FontSize="18" Margin="0,4,0,4" />
+                        <TextBlock Text="{Binding Hardware.AvailableRamGb, StringFormat=Доступно сейчас: {0} ГБ}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Text="Видеоадаптер (основной)" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding Hardware.GpuHint}" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap" Margin="0,4,0,4" />
+                        <TextBlock Text="{Binding Hardware.IsAdmin, StringFormat=Повышенные права: {0}}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Логические тома и накопители" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <DataGrid ItemsSource="{Binding Hardware.StorageDrives}" MaxHeight="160">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Диск" Binding="{Binding Name}" Width="80" />
+                            <DataGridTextColumn Header="Тип" Binding="{Binding DriveType}" Width="110" />
+                            <DataGridTextColumn Header="ФС" Binding="{Binding Format}" Width="90" />
+                            <DataGridTextColumn Header="Всего (ГБ)" Binding="{Binding TotalGb}" Width="105" />
+                            <DataGridTextColumn Header="Свободно (ГБ)" Binding="{Binding FreeGb}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Сетевые адаптеры" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <DataGrid ItemsSource="{Binding Hardware.NetworkAdapters}" MaxHeight="160">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Адаптер" Binding="{Binding Name}" Width="160" />
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="105" />
+                            <DataGridTextColumn Header="Скорость (Мбит/с)" Binding="{Binding SpeedMbps}" Width="130" />
+                            <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="Системные параметры и задержки в реестре" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <DataGrid ItemsSource="{Binding Hardware.SystemFlags}" MaxHeight="240">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Параметр" Binding="{Binding Key}" Width="230" />
+                            <DataGridTextColumn Header="Текущее значение" Binding="{Binding Value}" Width="210" />
+                            <DataGridTextColumn Header="Справка" Binding="{Binding Notes}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

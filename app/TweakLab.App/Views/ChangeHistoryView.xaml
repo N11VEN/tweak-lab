@@ -1,0 +1,55 @@
+<UserControl x:Class="TweakLab.App.Views.ChangeHistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Style="{StaticResource SectionTitle}" Text="История изменений" />
+            <TextBlock Style="{StaticResource SectionSubtitle}" Text="Хронологический журнал всех действий (применение, проверка, блокировка и откат) в SQLite и JSONL." Margin="0" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,0,0,12" Padding="10">
+            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Поиск по журналу" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <TextBox Width="240" Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,12,0">
+                    <TextBlock Text="Действие" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,3" />
+                    <ComboBox Width="150" ItemsSource="{Binding ActionChoices}" SelectedItem="{Binding SelectedActionChoice}" DisplayMemberPath="Label" />
+                </StackPanel>
+                <Button Style="{StaticResource SecondaryButton}" Content="Откатить снимок сессии" Command="{Binding RollbackEntryCommand}" VerticalAlignment="Bottom" Margin="0,0,8,0" />
+                <Button Style="{StaticResource SecondaryButton}" Content="Обновить журнал" Command="{Binding RefreshCommand}" VerticalAlignment="Bottom" />
+            </WrapPanel>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="8">
+            <DataGrid ItemsSource="{Binding FilteredEntries}" SelectedItem="{Binding SelectedEntry}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="55" />
+                    <DataGridTextColumn Header="Время (UTC)" Binding="{Binding ExecutedAtUtc}" Width="180" />
+                    <DataGridTextColumn Header="ID твика" Binding="{Binding TweakId}" Width="190" />
+                    <DataGridTextColumn Header="Действие" Binding="{Binding Action, Converter={StaticResource ActionToLabel}}" Width="105" />
+                    <DataGridTemplateColumn Header="Статус" Width="115">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Status, Converter={StaticResource ExecStatusToLabel}}" FontWeight="SemiBold" Foreground="{Binding Status, Converter={StaticResource StatusToBrush}}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Подробности" Binding="{Binding Details}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Border Grid.Row="3" Style="{StaticResource CardBorder}" Margin="0,10,0,0" Padding="10">
+            <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+        </Border>
+    </Grid>
+</UserControl>
